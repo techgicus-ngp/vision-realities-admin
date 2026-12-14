@@ -1,0 +1,66 @@
+/* Employee management + registration. Uses the tokens from global.css. */
+
+.avatar {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none;
+  font-family: var(--font-display); font-weight: 600; color: #fff;
+  background: linear-gradient(135deg, var(--navy-2), var(--navy-900));
+}
+.avatar-sm { width: 36px; height: 36px; font-size: 14px; }
+
+.emp-tools { display: grid; gap: 12px; }
+
+/* List: header row + one row per employee. Stacks into cards on phones. */
+.emp-list { padding: 0; overflow: hidden; box-shadow: var(--shadow); }
+.emp-list ul { list-style: none; margin: 0; padding: 0; }
+.emp-row {
+  display: grid; align-items: center; gap: 16px; padding: 14px 20px;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.6fr) 110px 76px 44px;
+}
+.emp-list li { border-top: 1px solid var(--divider); transition: background .12s; }
+.emp-list li:hover { background: #f6f7fc; }
+.emp-head { font-size: 12px; font-weight: 700; color: var(--muted); background: #fafbfe; border-bottom: 1px solid var(--border); }
+.emp-who { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.emp-email { font-size: 14px; color: var(--text-2); }
+.emp-date { font-size: 13px; }
+.emp-del { justify-self: end; }
+
+@media (max-width: 760px) {
+  .emp-head { display: none; }
+  .emp-row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: 'who who del' 'email email email' 'date sw sw'; gap: 8px 12px; padding: 14px 16px; }
+  .emp-who { grid-area: who; }
+  .emp-email { grid-area: email; }
+  .emp-date { grid-area: date; }
+  .emp-row .switch { grid-area: sw; justify-self: end; }
+  .emp-del { grid-area: del; }
+}
+
+/* Toggle switch: the ON / OFF label sits opposite the knob. */
+.switch {
+  position: relative; display: inline-flex; align-items: center; justify-content: flex-end; width: 64px; height: 30px;
+  padding: 0 10px; border: 0; border-radius: 999px; background: #b9bfd3; color: #fff;
+  font-size: 10px; font-weight: 800; letter-spacing: .6px; transition: background .2s;
+}
+.switch::after {
+  content: ''; position: absolute; left: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(20, 28, 58, .3); transition: transform .2s;
+}
+.switch.on { background: var(--success); justify-content: flex-start; }
+.switch.on::after { transform: translateX(34px); }
+@media (prefers-reduced-motion: reduce) { .switch, .switch::after { transition: none; } }
+
+/* Sign-in / register links */
+.auth-alt { margin-top: 18px; text-align: center; font-size: 14px; }
+.auth-alt a { color: var(--navy); font-weight: 700; }
+.auth-alt a:hover { text-decoration: underline; }
+
+/* Overview counts */
+.stat-tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.stat-tile {
+  display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #fff; border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-xs); transition: border-color .15s, box-shadow .15s;
+}
+.stat-tile:hover { border-color: var(--navy-2); box-shadow: var(--shadow); }
+.stat-tile-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; background: var(--blue-soft); color: var(--navy); flex: none; }
+.stat-tile.alert .stat-tile-icon { background: var(--brass-soft); color: var(--brass-ink); }
+.stat-tile strong { display: block; font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; color: var(--navy-900); }
+.stat-tile span { font-size: 13px; color: var(--muted); }
