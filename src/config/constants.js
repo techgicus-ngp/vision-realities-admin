@@ -22,7 +22,7 @@ export const SQM_TO_SQFT = 10.7639;
 export const PLOT_CATEGORIES = ['Residential', 'Commercial', 'Semi-Commercial', 'Corner'];
 
 /** Sales-pipeline order. */
-export const PLOT_STATUSES = ['Available', 'Booked', 'Token', 'Part Payment', 'Agreement', 'Sold'];
+export const PLOT_STATUSES = ['Available', 'Hold', 'Booked', 'Token', 'Part Payment', 'Agreement', 'Sold'];
 
 /** Price is already agreed with a buyer - bulk rate updates must not touch it. */
 export const PRICE_LOCKED_STATUSES = new Set(['Token', 'Part Payment', 'Agreement', 'Sold']);
@@ -34,12 +34,27 @@ export const FACINGS = [
 
 export const STATUS_COLORS = {
   Available: '#1F66C1',
+  Hold: '#F3E3BE',
   Booked: '#F59E0B',
   Token: '#111827',
   'Part Payment': '#10B981',
   Agreement: '#EF4444',
   Sold: '#64748B',
 };
+
+/** Readable ink/border overrides for light status colors such as cream ("Hold"). */
+export const STATUS_INK_OVERRIDES = {
+  Hold: { ink: '#7C6024', border: '#D4BE8A', onFill: '#5C471B' },
+};
+
+/** CSS custom properties for status chips (keeps light backgrounds readable). */
+export function statusChipStyle(status, fallbackColor = BRAND_NAVY) {
+  const color = STATUS_COLORS[status] ?? fallbackColor;
+  const ov = STATUS_INK_OVERRIDES[status];
+  return ov
+    ? { '--c': color, '--ci': ov.ink, '--cb': ov.border, '--cf': ov.onFill }
+    : { '--c': color };
+}
 
 export const CATEGORY_COLORS = {
   Residential: '#34447A',

@@ -1,5 +1,5 @@
 import { LayoutGrid } from 'lucide-react';
-import { BRAND_NAVY, CATEGORY_COLORS, PLOT_CATEGORIES, PLOT_STATUSES, STATUS_COLORS } from '@/config/constants';
+import { BRAND_NAVY, CATEGORY_COLORS, PLOT_CATEGORIES, PLOT_STATUSES, STATUS_COLORS, STATUS_INK_OVERRIDES } from '@/config/constants';
 import { formatPrice } from '@/utils/format';
 
 export function StatusStats({ summary }) {
@@ -8,8 +8,9 @@ export function StatusStats({ summary }) {
     <div className="stat-list">
       {rows.map((r) => {
         const pct = summary.total ? (r.count / summary.total) * 100 : 0;
+        const ov = STATUS_INK_OVERRIDES[r.label];
         return (
-          <div className="stat-row" key={r.label} style={{ '--c': r.color }}>
+          <div className="stat-row" key={r.label} style={{ '--c': r.color, ...(ov ? { '--ci': ov.ink } : {}) }}>
             <div className="row between">
               <span className="stat-name">{r.label === 'Total' && <LayoutGrid size={14} />} {r.label}</span>
               <strong>{r.count}</strong>

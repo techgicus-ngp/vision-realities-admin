@@ -1,9 +1,9 @@
 import { X } from 'lucide-react';
-import { BRAND_NAVY, PLOT_CATEGORIES, PLOT_SORTS, PLOT_STATUSES, STATUS_COLORS, CATEGORY_COLORS } from '@/config/constants';
+import { BRAND_NAVY, PLOT_CATEGORIES, PLOT_SORTS, PLOT_STATUSES, CATEGORY_COLORS, statusChipStyle } from '@/config/constants';
 import { SearchInput } from '@/components/ui/SearchInput';
 
-const Chip = ({ active, color, onClick, children }) => (
-  <button type="button" className={`fchip ${active ? 'active' : ''}`} style={{ '--c': color }} onClick={onClick}>
+const Chip = ({ active, color, style, onClick, children }) => (
+  <button type="button" className={`fchip ${active ? 'active' : ''}`} style={style ?? { '--c': color }} onClick={onClick}>
     {children}
   </button>
 );
@@ -21,7 +21,7 @@ export function FilterBar({ filters, setFilters, resultCount, hasFilters, onClea
 
       <div className="chip-row" aria-label="Filter by status">
         {['All', ...PLOT_STATUSES].map((s) => (
-          <Chip key={s} active={filters.status === s} color={STATUS_COLORS[s] ?? BRAND_NAVY} onClick={() => set('status')(s)}>{s}</Chip>
+          <Chip key={s} active={filters.status === s} style={statusChipStyle(s)} onClick={() => set('status')(s)}>{s}</Chip>
         ))}
       </div>
       <div className="chip-row" aria-label="Filter by category">

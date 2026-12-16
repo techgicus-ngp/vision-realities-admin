@@ -1,20 +1,22 @@
 import { memo } from 'react';
 import { Check } from 'lucide-react';
-import { CATEGORY_COLORS, CATEGORY_SHORT, STATUS_COLORS } from '@/config/constants';
+import { CATEGORY_COLORS, CATEGORY_SHORT, STATUS_COLORS, STATUS_INK_OVERRIDES } from '@/config/constants';
 import { formatPrice } from '@/utils/format';
 import { effectivePrice, isCategoryPrice } from '@/utils/plot';
 
 export const PlotCell = memo(function PlotCell({ plot, rates, selectMode, selected, onClick }) {
   const color = STATUS_COLORS[plot.status] ?? STATUS_COLORS.Available;
+  const ov = STATUS_INK_OVERRIDES[plot.status];
   const price = effectivePrice(plot, rates);
   const fromCat = isCategoryPrice(plot, rates);
   const catColor = CATEGORY_COLORS[plot.category];
+  const statusClass = plot.status === 'Sold' ? 'sold' : plot.status === 'Hold' ? 'hold' : '';
 
   return (
     <button
       type="button"
-      className={`plot-cell ${selected ? 'selected' : ''} ${plot.status === 'Sold' ? 'sold' : ''}`}
-      style={{ '--s': color, '--k': catColor }}
+      className={`plot-cell ${selected ? 'selected' : ''} ${statusClass}`}
+      style={{ '--s': color, '--k': catColor, ...(ov ? { '--si': ov.ink, '--sb': ov.border } : {}) }}
       onClick={() => onClick(plot)}
       title={`Plot ${plot.plotNo} · ${plot.status} · ${plot.category} · ${fromCat ? '~' : ''}${formatPrice(price)}${fromCat ? ' (category rate)' : ''}`}
       aria-pressed={selectMode ? selected : undefined}

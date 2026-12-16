@@ -1,4 +1,4 @@
-import { PLOT_CATEGORIES, PLOT_STATUSES, STATUS_COLORS } from '@/config/constants';
+import { PLOT_CATEGORIES, PLOT_STATUSES, statusChipStyle } from '@/config/constants';
 import { IndianRupee } from 'lucide-react';
 
 export function BulkBar({ count, total, busy, onSelectAll, onClear, onStatus, onCategory, onPrice, onDone }) {
@@ -12,7 +12,7 @@ export function BulkBar({ count, total, busy, onSelectAll, onClear, onStatus, on
       <div className="bulk-group">
         <span className="muted">Mark as:</span>
         {PLOT_STATUSES.map((s) => (
-          <button key={s} className="fchip active" style={{ '--c': STATUS_COLORS[s] }} disabled={disabled} onClick={() => onStatus(s)}>{s}</button>
+          <button key={s} className="fchip active" style={statusChipStyle(s)} disabled={disabled} onClick={() => onStatus(s)}>{s}</button>
         ))}
       </div>
 
