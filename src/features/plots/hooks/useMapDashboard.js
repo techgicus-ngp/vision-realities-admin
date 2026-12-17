@@ -146,7 +146,7 @@ export function useMapDashboard(mapId) {
         }
       }
       if (changes.length) await persist(m, changes);
-      return `Rates saved · price updated on ${plural(changes.length, 'plot')} (Reserved / Part Payment / Agreement / Sold skipped)`;
+      return `Rates saved · price updated on ${plural(changes.length, 'plot')} (Reserved / Part Payment skipped)`;
     });
 
   return { map, loading, busy, toggleEnabled, rename, updatePlot, bulkStatus, bulkCategory, bulkPrice, saveRates };

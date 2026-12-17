@@ -54,7 +54,6 @@
 .plot-cell.hold { background: linear-gradient(180deg, #F5E6C4 0%, #FCF8EE 88%); border-color: #DEC998; }
 .plot-cell.hold::after { background: #E9D39F; }
 .plot-cell.hold .plot-dot { box-shadow: 0 0 0 1px #CBB37A, 0 0 0 4px color-mix(in srgb, #F3E3BE 55%, transparent); }
-.plot-cell.sold { opacity: .72; filter: grayscale(.35); }
 .plot-cell.selected { border-color: var(--primary-2); box-shadow: 0 0 0 3px rgba(20, 28, 58, .35), 0 12px 24px rgba(20, 28, 58, .2); transform: translateY(-2px); }
 .plot-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .plot-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--s); box-shadow: 0 0 0 4px color-mix(in srgb, var(--s) 20%, transparent); }

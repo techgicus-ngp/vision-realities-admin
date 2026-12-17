@@ -10,7 +10,7 @@ export const PlotCell = memo(function PlotCell({ plot, rates, selectMode, select
   const price = effectivePrice(plot, rates);
   const fromCat = isCategoryPrice(plot, rates);
   const catColor = CATEGORY_COLORS[plot.category];
-  const statusClass = plot.status === 'Sold' ? 'sold' : plot.status === 'Hold' ? 'hold' : '';
+  const statusClass = plot.status === 'Hold' ? 'hold' : '';
 
   return (
     <button

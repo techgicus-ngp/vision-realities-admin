@@ -30,7 +30,7 @@ export function CategoryRatesModal({ rates, onSave, onClose }) {
       ))}
       <p className="muted small">
         Plots with no price of their own automatically show their category price (rate × area). “Save only” keeps it that way.
-        “Save &amp; apply” writes the category price onto all Available / Hold / Booked plots; plots at Reserved, Part Payment, Agreement or Sold stage are not changed.
+        “Save &amp; apply” writes the category price onto all Available / Hold / Booked plots; plots at Reserved or Part Payment stage are not changed.
       </p>
     </Modal>
   );
