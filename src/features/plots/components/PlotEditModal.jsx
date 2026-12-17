@@ -28,7 +28,7 @@ export function PlotEditModal({ plot, rates, onSave, onClose }) {
   const [saving, setSaving] = useState(false);
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
 
-  // Keep an unknown / legacy status (e.g. "Reserved") selectable.
+  // Keep an unknown / legacy status (e.g. "Token") selectable.
   const statuses = PLOT_STATUSES.includes(f.status) ? PLOT_STATUSES : [...PLOT_STATUSES, f.status];
   const rate = rates[f.category] ?? 0;
   const sqft = parseNum(f.areaSqFt, plot.areaSqFt);

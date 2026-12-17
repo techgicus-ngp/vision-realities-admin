@@ -1,7 +1,7 @@
 /**
  * An isometric site plan: a field of plots standing as raised slabs, the way
  * a layout looks on a developer's table. Plots rise in a wave once on load.
- * Tone key: "navy" = available, "brass" = booked, "pale" = token / part payment,
+ * Tone key: "navy" = available, "brass" = booked, "pale" = reserved / part payment,
  * "deep" = sold.
  */
 const COLS = 9;

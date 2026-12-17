@@ -22,10 +22,10 @@ export const SQM_TO_SQFT = 10.7639;
 export const PLOT_CATEGORIES = ['Residential', 'Commercial', 'Semi-Commercial', 'Corner'];
 
 /** Sales-pipeline order. */
-export const PLOT_STATUSES = ['Available', 'Hold', 'Booked', 'Token', 'Part Payment', 'Agreement', 'Sold'];
+export const PLOT_STATUSES = ['Available', 'Hold', 'Booked', 'Reserved', 'Part Payment', 'Agreement', 'Sold'];
 
 /** Price is already agreed with a buyer - bulk rate updates must not touch it. */
-export const PRICE_LOCKED_STATUSES = new Set(['Token', 'Part Payment', 'Agreement', 'Sold']);
+export const PRICE_LOCKED_STATUSES = new Set(['Reserved', 'Part Payment', 'Agreement', 'Sold']);
 
 export const FACINGS = [
   'North', 'South', 'East', 'West',
@@ -36,7 +36,7 @@ export const STATUS_COLORS = {
   Available: '#1F66C1',
   Hold: '#F3E3BE',
   Booked: '#F59E0B',
-  Token: '#111827',
+  Reserved: '#111827',
   'Part Payment': '#10B981',
   Agreement: '#EF4444',
   Sold: '#64748B',
