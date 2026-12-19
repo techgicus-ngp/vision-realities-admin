@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Wand2 } from 'lucide-react';
-import { FACINGS, PLOT_CATEGORIES, PLOT_STATUSES } from '@/config/constants';
+import { FACINGS, PLOT_CATEGORIES, PLOT_STATUSES, RL_STATUSES } from '@/config/constants';
 import { formatINR, parseNum } from '@/utils/format';
 import { Modal } from '@/components/ui/Modal';
 import { Field } from '@/components/ui/Field';
@@ -14,6 +14,7 @@ export function PlotEditModal({ plot, rates, onSave, onClose }) {
     plotNo: plot.plotNo,
     title: plot.title,
     status: plot.status,
+    rlStatus: plot.rlStatus,
     facing: plot.facing,
     category: plot.category,
     area: plot.area.toFixed(2),
@@ -42,6 +43,7 @@ export function PlotEditModal({ plot, rates, onSave, onClose }) {
       plotNo: f.plotNo.trim(),
       title: f.title.trim(),
       status: f.status,
+      rlStatus: f.rlStatus,
       facing: f.facing,
       category: f.category,
       area: parseNum(f.area, plot.area),
@@ -85,8 +87,11 @@ export function PlotEditModal({ plot, rates, onSave, onClose }) {
             <Field label="Facing">
               <select value={f.facing} onChange={set('facing')}>{FACINGS.map((s) => <option key={s}>{s}</option>)}</select>
             </Field>
-            <Field label="Plot Category" className="span-2">
+            <Field label="Plot Category">
               <select value={f.category} onChange={set('category')}>{PLOT_CATEGORIES.map((s) => <option key={s}>{s}</option>)}</select>
+            </Field>
+            <Field label="RL Status">
+              <select value={f.rlStatus} onChange={set('rlStatus')}>{RL_STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
             </Field>
           </>
         )}

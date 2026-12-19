@@ -32,6 +32,8 @@ export const FACINGS = [
   'North-East', 'North-West', 'South-East', 'South-West',
 ];
 
+export const RL_STATUSES = ['Approved', 'Pending'];
+
 export const STATUS_COLORS = {
   Available: '#1F66C1',
   Hold: '#F3E3BE',

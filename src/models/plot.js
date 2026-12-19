@@ -1,8 +1,14 @@
-import { PLOT_CATEGORIES, SQM_TO_SQFT } from '@/config/constants';
+import { PLOT_CATEGORIES, RL_STATUSES, SQM_TO_SQFT } from '@/config/constants';
 
 export const normalizeCategory = (v) => {
   const s = String(v ?? '').trim();
   return PLOT_CATEGORIES.includes(s) ? s : 'Residential';
+};
+
+export const normalizeRlStatus = (v) => {
+  const s = String(v ?? '').trim().toLowerCase();
+  const match = RL_STATUSES.find((opt) => opt.toLowerCase() === s);
+  return match ?? 'Pending';
 };
 
 /**
@@ -18,6 +24,7 @@ export function normalizePlot(raw) {
     plotNo: String(raw.plotNo ?? ''),
     title: raw.title ?? '',
     status: raw.status ?? 'Available',
+    rlStatus: normalizeRlStatus(raw.rlStatus),
     area,
     areaSqFt: Number(raw.areaSqFt) || area * SQM_TO_SQFT,
     dimensions: raw.dimensions ?? '',
@@ -34,7 +41,7 @@ export function normalizePlot(raw) {
 }
 
 const EDITABLE_FIELDS = [
-  'srNo', 'plotId', 'plotNo', 'title', 'status', 'area', 'areaSqFt', 'dimensions',
+  'srNo', 'plotId', 'plotNo', 'title', 'status', 'rlStatus', 'area', 'areaSqFt', 'dimensions',
   'ownerName', 'contactPhone', 'contactEmail', 'notes', 'type', 'facing', 'price',
   'category', 'createdDate',
 ];
